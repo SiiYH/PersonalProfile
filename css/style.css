@@ -1,0 +1,223 @@
+:root {
+    --color-bg: #fafaf8;
+    --color-surface: #f0efe9;
+    --color-text:#1a1a1a;
+    --color-muted: #6b6b6b;
+    --color-accent: #1a1a1a;
+    --color-accent-hover: #3d3d3d;
+    --color-border: #e2e2dc;
+
+    --font-display:'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --max-width: 1100px;
+    --radius: 4px;
+    --transition: 0.25s ease;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* enables smooth scrolling for anchor links */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ================================
+   REUSABLE UTILITIES
+   ================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+ 
+/* narrower container for centered content like the contact form */
+.container-narrow {
+  max-width: 640px;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+/* alternating background to visually separate sections */
+.section-alt {
+  background-color: var(--color-surface);
+}
+ 
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem); /* clamp = responsive font size */
+  margin-bottom: 3rem;
+  letter-spacing: -0.5px;
+}
+
+/* ================================
+   BUTTONS
+   ================================ */
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-accent);
+}
+
+.btn-outline:hover {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.8rem;
+}
+
+.btn-full {
+    width: 100%;
+    text-align: center;
+}
+
+/* ================================
+   NAVBAR
+   ================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgb(250, 250, 248, 0.85);
+    backdrop-filter: blur(12px); /* adds a frosted glass effect */
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* js add this class when the user scrolls */
+.navbar.scrolled {
+    border-color: var(--color-border);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--color-accent);
+}
+
+/* hamburger btn hide at desktop */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+/* animate hamburger to X when active */
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg);}
+.hamburger.active span:nth-child(2) { opacity: 0;}
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg);}
+
+/* hero section */
+.hero {
+    min-height: 100vh; /* full viewport height */
+    display: flex;
+    align-items: center;
+    padding: 0 2.5rem;
+    padding-top: 80px; /* to account for fixed navbar height */;
+}
+
+.hero-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-greeting{
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.7s ease both;
+}
+
+.hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 5vw, 7rem);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.7s ease 0.1s both; /* delay for staggered effect */
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    animation: fadeUp 0.7s ease 0.2s both; /* delay for staggered effect */
+}
